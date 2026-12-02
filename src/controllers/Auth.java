@@ -7,12 +7,41 @@ import java.util.Scanner;
 
 public class Auth {
 
-    private DatabaseInMemory database;
-    Scanner scanner = new Scanner(System.in);
+    /*@ spec_public @*/ private DatabaseInMemory database;
+    /*@ spec_public @*/ Scanner scanner = new Scanner(System.in);
+
+
+
+    /*@
+    public invariant database != null;
+    public invariant scanner != null;
+     @*/
+
+
+    /*@
+    requires database != null;
+
+    assignable \everything;
+
+    ensures this.database ==database;
+    ensures this.database != null;
+
+
+     @*/
 
     public Auth(DatabaseInMemory database) {
         this.database = database;
     }
+   /*@
+   requires database != null;
+   requires scanner != null;
+
+   assignable \everything;
+
+   ensures this.database ==\old(this.database);
+
+
+   @*/
 
     public void login() {
         System.out.print("CPF: ");
@@ -35,7 +64,14 @@ public class Auth {
             }
         });
     }
+ /*@
+ requires database != null;
 
+ assignable database.*;
+
+ ensures database.getClientLogged() == null;
+ ensures this.database == \old(this.database);
+  @*/
     public void logout() {
         database.setClientLogged(null);
         System.out.println("Usuário deslogado");

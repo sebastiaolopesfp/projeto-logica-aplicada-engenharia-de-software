@@ -53,7 +53,7 @@ public class DatabaseInMemory {
     public List<BankAccount> listBankAccount() {
         return new ArrayList<>(bankAccounts);
     }
-
+   /*@ pure @*/
     public Client getClientLogged() {
         return clientLogged;
     }
