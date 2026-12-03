@@ -8,57 +8,109 @@ import java.util.List;
 import java.util.Optional;
 
 public class DatabaseInMemory {
-    private List<Client> clients;
-    private List<BankAccount> bankAccounts;
-    private Client clientLogged = null;
+    /*@ spec_public @*/ private List<Client> clients;
+    /*@ spec_public @*/ private List<BankAccount> bankAccounts;
+    /*@ spec_public nullable @*/ private Client clientLogged = null;
 
+    //@ public invariant clients != null;
+    //@ public invariant bankAccounts != null;
+
+    //@ public normal_behavior
+    //@ ensures clients != null;
+    //@ ensures bankAccounts != null;
+    //@ ensures clientLogged == null;
+    //@ pure
     public DatabaseInMemory() {
         this.clients = new ArrayList<>();
         this.bankAccounts = new ArrayList<>();
     }
 
     // User methods
+    //@ public normal_behavior
+    //@ requires client != null;
+    //@ assignable clients.*, System.out.outputText;
     public void addClient(Client client) {
         clients.add(client);
         System.out.println("Usuário adicionado: " + client.getName());
     }
 
+    //@ public normal_behavior
+    //@ requires cpf != null;
+    //@ ensures \result != null;
+    //@ pure
     public Optional<Client> findUserByCpf(String cpf) {
-        return clients.stream()
-                .filter(client -> client.getCpf().equals(cpf))
-                .findFirst();
+        for (Client client : clients) {
+            if (client != null && client.getCpf().equals(cpf)) {
+                return Optional.of(client);
+            }
+        }
+        return Optional.empty();
     }
 
+    //@ public normal_behavior
+    //@ ensures \result != null;
+    //@ pure
     public List<Client> listClients() {
         return new ArrayList<>(clients);
     }
 
+    //@ public normal_behavior
+    //@ requires account != null;
+    //@ assignable bankAccounts.*, System.out.outputText;
     public void addAccount(BankAccount account) {
         bankAccounts.add(account);
         System.out.println("Conta bancária adicionada: " + account.getAccountNumber());
     }
 
+    //@ public normal_behavior
+    //@ ensures \result != null;
+    //@ pure
     public Optional<BankAccount> findBankAccountByNumber(int bankAccountNumber) {
-        return bankAccounts.stream()
-                .filter(account -> account.getAccountNumber() == bankAccountNumber)
-                .findFirst();
+        for (BankAccount account : bankAccounts) {
+            if (account != null) {
+                //@ assume \invariant_for(account);
+                if (account.getAccountNumber() == bankAccountNumber) {
+                    return Optional.of(account);
+                }
+            }
+        }
+        return Optional.empty();
     }
 
+    //@ public normal_behavior
+    //@ requires cpf != null;
+    //@ ensures \result != null;
+    //@ pure
     public Optional<BankAccount> listBankAccountByCpf(String cpf) {
-        return bankAccounts.stream()
-                .filter(account -> account.getCpfClient().equals(cpf))
-                .findFirst();
+        for (BankAccount account : bankAccounts) {
+            if (account != null) {
+                //@ assume \invariant_for(account);
+                if (account.getCpfClient().equals(cpf)) {
+                    return Optional.of(account);
+                }
+            }
+        }
+        return Optional.empty();
     }
 
+    //@ public normal_behavior
+    //@ ensures \result != null;
+    //@ pure
     public List<BankAccount> listBankAccount() {
         return new ArrayList<>(bankAccounts);
     }
-   /*@ pure @*/
-    public Client getClientLogged() {
+
+    //@ public normal_behavior
+    //@ ensures \result == clientLogged;
+    //@ spec_pure
+    public /*@ nullable @*/ Client getClientLogged() {
         return clientLogged;
     }
 
-    public void setClientLogged(Client clientLogged) {
+    //@ public normal_behavior
+    //@ assignable this.clientLogged;
+    //@ ensures this.clientLogged == clientLogged;
+    public void setClientLogged(/*@ nullable @*/ Client clientLogged) {
         this.clientLogged = clientLogged;
     }
 }
