@@ -6,6 +6,17 @@ import models.Client;
 
 import java.util.Scanner;
 
+
+
+/*@
+requires database != null;
+
+assignable \everything;
+
+ensures this.database == database;
+ensures this.database != null;
+
+@*/
 public class BankAccountController {
     DatabaseInMemory database;
     Scanner scanner = new Scanner(System.in);
@@ -13,6 +24,17 @@ public class BankAccountController {
     public BankAccountController(DatabaseInMemory database) {
         this.database = database;
     }
+    /*@
+    requires database != null;
+    requires scanner != null;
+
+    assignable \everything;
+
+     @*/
+
+
+
+
 
     public void addAccount() {
         System.out.print("Tipo da conta (corrente/poupanca): : ");
@@ -28,6 +50,14 @@ public class BankAccountController {
         database.addAccount(account);
     }
 
+       /*@
+    requires database != null;
+    requires scanner != null;
+
+    assignable \everything;
+
+     @*/
+
     public void checkBalance() {
         System.out.print("Número da conta: ");
         int accountNumber = scanner.nextInt();
@@ -39,6 +69,13 @@ public class BankAccountController {
 
         System.out.println("Saldo: " + account.getBalance());
     }
+
+    /*@
+requires database != null;
+requires scanner != null;
+
+assignable \everything;
+@*/
 
     public void deposit() {
         System.out.print("Número da conta: ");
@@ -54,6 +91,13 @@ public class BankAccountController {
         double depositValue = scanner.nextDouble();
         account.deposit(depositValue);
     }
+
+    /*@
+requires database != null;
+requires scanner != null;
+
+assignable \everything;
+@*/
 
     public void withdraw() {
         System.out.print("Número da conta: ");
@@ -75,6 +119,13 @@ public class BankAccountController {
 
         account.withdraw(withdrawValue);
     }
+
+    /*@
+requires database != null;
+requires scanner != null;
+
+assignable \everything;
+@*/
 
     public void transfer() {
         System.out.print("Número da conta origem: ");
@@ -106,6 +157,11 @@ public class BankAccountController {
         accountOrigin.withdraw(transferValue);
         accountDestiny.deposit(transferValue);
     }
+    /*@
+requires database != null;
+
+assignable \everything;
+@*/
 
     public void listAccounts() {
         if (database.getClientLogged() == null) {
