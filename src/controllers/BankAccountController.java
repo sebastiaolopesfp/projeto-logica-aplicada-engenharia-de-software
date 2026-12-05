@@ -6,13 +6,43 @@ import models.Client;
 
 import java.util.Scanner;
 
+
+
 public class BankAccountController {
-    DatabaseInMemory database;
-    Scanner scanner = new Scanner(System.in);
+   /*@ spec_public @*/ DatabaseInMemory database;
+   /*@ spec_public @*/ Scanner scanner = new Scanner(System.in);
+
+    //@ public normal_behavior
+    //@ requires database != null;
+    //@ ensures this.database == database;
 
     public BankAccountController(DatabaseInMemory database) {
         this.database = database;
     }
+
+
+
+    //@ public normal_behavior
+    //@ requires database != null;
+    //@ requires scanner != null;
+    //@ requires BankAccount.counter < Integer.MAX_VALUE;
+    //@ assignable BankAccount.counter,
+    //@           database.bankAccounts.*,
+    //@           scanner.*,
+    //@           System.out.outputText;
+    //@ ensures \old(database.getClientLogged()) == null ==>
+    //@         database.bankAccounts.size() ==
+    //@         \old(database.bankAccounts.size());
+    //@ ensures \old(database.getClientLogged()) != null ==>
+    //@         database.bankAccounts.size() ==
+    //@         \old(database.bankAccounts.size()) + 1;
+    //@ ensures \old(database.getClientLogged()) == null ==>
+    //@         BankAccount.counter == \old(BankAccount.counter);
+    //@ ensures \old(database.getClientLogged()) != null ==>
+    //@         BankAccount.counter == \old(BankAccount.counter) + 1;
+    //@ ensures \old(database.getClientLogged()) != null ==>
+    //@         database.bankAccounts.get(
+    //@         database.bankAccounts.size() - 1) != null;
 
     public void addAccount() {
         System.out.print("Tipo da conta (corrente/poupanca): : ");
@@ -28,6 +58,13 @@ public class BankAccountController {
         database.addAccount(account);
     }
 
+    //@ public behavior
+    //@ requires database != null;
+    //@ requires scanner != null;
+    //@ assignable scanner.*, System.out.outputText;
+    //@ ensures database.bankAccounts.size() ==
+    //@         \old(database.bankAccounts.size());
+
     public void checkBalance() {
         System.out.print("Número da conta: ");
         int accountNumber = scanner.nextInt();
@@ -39,6 +76,14 @@ public class BankAccountController {
 
         System.out.println("Saldo: " + account.getBalance());
     }
+
+
+    //@ public behavior
+    //@ requires database != null;
+    //@ requires scanner != null;
+    //@ assignable \everything;
+    //@ ensures database.bankAccounts.size() ==
+    //@         \old(database.bankAccounts.size());
 
     public void deposit() {
         System.out.print("Número da conta: ");
@@ -54,6 +99,14 @@ public class BankAccountController {
         double depositValue = scanner.nextDouble();
         account.deposit(depositValue);
     }
+
+
+    //@ public behavior
+    //@ requires database != null;
+    //@ requires scanner != null;
+    //@ assignable \everything;
+    //@ ensures database.bankAccounts.size() ==
+    //@         \old(database.bankAccounts.size());
 
     public void withdraw() {
         System.out.print("Número da conta: ");
@@ -75,6 +128,13 @@ public class BankAccountController {
 
         account.withdraw(withdrawValue);
     }
+
+    //@ public behavior
+    //@ requires database != null;
+    //@ requires scanner != null;
+    //@ assignable \everything;
+    //@ ensures database.bankAccounts.size() ==
+    //@         \old(database.bankAccounts.size());
 
     public void transfer() {
         System.out.print("Número da conta origem: ");
@@ -106,6 +166,12 @@ public class BankAccountController {
         accountOrigin.withdraw(transferValue);
         accountDestiny.deposit(transferValue);
     }
+
+    //@ public normal_behavior
+    //@ requires database != null;
+    //@ assignable System.out.outputText;
+    //@ ensures database.bankAccounts.size() ==
+    //@         \old(database.bankAccounts.size());
 
     public void listAccounts() {
         if (database.getClientLogged() == null) {

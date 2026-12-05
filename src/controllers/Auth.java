@@ -18,30 +18,24 @@ public class Auth {
      @*/
 
 
-    /*@
-    requires database != null;
+    //@ public normal_behavior
+    //@ requires database != null;
+    //@ ensures this.database == database;
 
-    assignable \everything;
-
-    ensures this.database ==database;
-    ensures this.database != null;
-
-
-     @*/
 
     public Auth(DatabaseInMemory database) {
         this.database = database;
     }
-   /*@
-   requires database != null;
-   requires scanner != null;
-
-   assignable \everything;
-
-   ensures this.database ==\old(this.database);
-
-
-   @*/
+    /*@
+@ public behavior
+@ requires database != null;
+@ requires scanner != null;
+@ assignable database.clientLogged,
+@            scanner.*,
+@            System.out.outputText;
+@ ensures this.database == \old(this.database);
+@ ensures this.scanner == \old(this.scanner);
+@*/
 
     public void login() {
         System.out.print("CPF: ");
@@ -64,14 +58,15 @@ public class Auth {
             }
         });
     }
- /*@
- requires database != null;
-
- assignable database.*;
-
- ensures database.getClientLogged() == null;
- ensures this.database == \old(this.database);
-  @*/
+    /*@
+    @ public normal_behavior
+    @ requires database != null;
+    @ assignable database.clientLogged,
+    @            System.out.outputText;
+    @ ensures database.getClientLogged() == null;
+    @ ensures this.database == \old(this.database);
+    @ ensures this.scanner == \old(this.scanner);
+    @*/
     public void logout() {
         database.setClientLogged(null);
         System.out.println("Usuário deslogado");
