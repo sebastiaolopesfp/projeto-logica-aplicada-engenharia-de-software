@@ -7,6 +7,9 @@ import controllers.ClientController;
 import java.util.Scanner;
 
 public class main {
+    //@ public normal_behavior
+    //@ requires args != null;
+    //@ assignable \everything;
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         DatabaseInMemory database = new DatabaseInMemory();
